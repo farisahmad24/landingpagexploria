@@ -30,11 +30,12 @@ const roleFeatures: Record<RoleKey, { label: string; title: string; description:
 const REGISTER_URL = 'https://xploria-fe.vercel.app/';
 
 const navItems = [
+  // urutan harus sama dengan urutan section di halaman
   ['beranda', 'Beranda'],
-  ['fitur', 'Fitur'],
   ['aplikasi', 'Lihat tampilan'],
-  ['cara-kerja', 'Cara kerja'],
+  ['fitur', 'Fitur'],
   ['peran', 'Untuk siapa?'],
+  ['cara-kerja', 'Cara kerja'],
   ['penilaian', 'Cerita pengguna'],
 ];
 
@@ -110,7 +111,7 @@ function MarketingPage() {
 
       </main>
 
-      <footer className="marketing-footer"><div className="footer-brand"><a className="marketing-brand" href="#beranda"><img className="brand-logo" src="/logo.svg" alt="Ploria" /></a><p>Platform operasional untuk destinasi wisata yang lebih siap.</p></div><div className="footer-links"><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara kerja</a><a href="#peran">Untuk siapa?</a><a href="#penilaian">Cerita pengguna</a></div><div className="footer-contact"><span>Hubungi kami</span><strong>halo@xploria.id</strong><small>Senin–Jumat, 09.00–17.00</small></div><div className="footer-bottom"><span>© 2025 Ploria. Seluruh hak dilindungi.</span><span>Privasi <i /> Ketentuan layanan</span></div></footer>
+      <footer className="marketing-footer"><div className="footer-brand"><a className="marketing-brand" href="#beranda"><img className="brand-logo" src="/logo.svg" alt="Ploria" /></a><p>Platform operasional untuk destinasi wisata yang lebih siap.</p></div><div className="footer-links"><a href="#aplikasi">Lihat tampilan</a><a href="#fitur">Fitur</a><a href="#peran">Untuk siapa?</a><a href="#cara-kerja">Cara kerja</a><a href="#penilaian">Cerita pengguna</a></div><div className="footer-contact"><span>Hubungi kami</span><strong>halo@xploria.id</strong><small>Senin–Jumat, 09.00–17.00</small></div><div className="footer-bottom"><span>© 2025 Ploria. Seluruh hak dilindungi.</span><span>Privasi <i /> Ketentuan layanan</span></div></footer>
     </div>
   );
 }
