@@ -1,74 +1,62 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, FileBarChart, Info, LayoutDashboard, MessageCircle, Search, Ticket, Users } from 'lucide-react';
-import { DashboardPage, ProfilePage, ReportPage, ReviewPage, StaffPage, TicketPage } from './pages';
-import { Sidebar, type AppRoute } from './XploriaApp';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 type Slide = {
-  route: AppRoute;
+  image: string; // nama file di public/slide_gambar
   label: string;
   title: string;
   desc: string;
-  icon: ReactNode;
-  page: ReactNode;
 };
 
 const SLIDES: Slide[] = [
   {
-    route: 'dashboard',
+    image: 'dashboard.png',
     label: 'Dasbor',
-    icon: <LayoutDashboard size={16} />,
     title: 'Dasbor ringkasan harian',
     desc: 'Pantau tiket terjual, pengunjung, dan pendapatan hari ini dalam satu layar.',
-    page: <DashboardPage />,
   },
   {
-    route: 'profil',
+    image: 'profil_wisata.png',
     label: 'Profil Wisata',
-    icon: <Info size={16} />,
     title: 'Profil destinasi wisata',
-    desc: 'Kelola data resmi, lokasi di peta, fasilitas, dan jam operasional destinasi.',
-    page: <ProfilePage />,
+    desc: 'Kelola data resmi, lokasi di peta, dan foto destinasi wisata.',
   },
   {
-    route: 'tiket',
+    image: 'tiketing.png',
     label: 'Tiketing',
-    icon: <Ticket size={16} />,
     title: 'Tiketing dan transaksi loket',
     desc: 'Buka sesi kasir, pilih jenis tiket, dan hitung total pesanan secara otomatis.',
-    page: <TicketPage />,
   },
   {
-    route: 'ulasan',
+    image: 'pengeluaran.png',
+    label: 'Pengeluaran',
+    title: 'Pengeluaran operasional',
+    desc: 'Catat biaya harian lengkap dengan kategori dan keterangannya.',
+  },
+  {
+    image: 'ulasan.png',
     label: 'Ulasan',
-    icon: <MessageCircle size={16} />,
     title: 'Ulasan dan pengaduan',
     desc: 'Baca testimoni pengunjung, saring berdasarkan bintang, dan balas secara resmi.',
-    page: <ReviewPage />,
   },
   {
-    route: 'laporan',
+    image: 'laporan.png',
     label: 'Laporan',
-    icon: <FileBarChart size={16} />,
     title: 'Laporan keuangan',
-    desc: 'Lihat pendapatan, biaya operasional, dan buku arus keuangan dalam satu tabel.',
-    page: <ReportPage />,
+    desc: 'Lihat pendapatan, biaya operasional, dan laba bersih per periode.',
   },
   {
-    route: 'staff',
+    image: 'manajemen_akun.png',
     label: 'Akun Staf',
-    icon: <Users size={16} />,
     title: 'Manajemen akun staf',
-    desc: 'Atur petugas kasir, admin, dan gerbang beserta hak akses dan status akunnya.',
-    page: <StaffPage />,
+    desc: 'Atur petugas kasir dan admin beserta hak akses dan status akunnya.',
   },
 ];
 
 export const APP_MENU_LABELS = SLIDES.map((s) => s.label);
 
-const W = 1280;
-const H = 800;
 const SLIDE_MS = 700; // keep in sync with the .pv-track transition in app.css
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 3000;
 
 type Props = {
   index: number;
@@ -76,32 +64,10 @@ type Props = {
 };
 
 export function AppPreviewSection({ index, onIndexChange }: Props) {
-  const [scale, setScale] = useState(0.5);
   const [dx, setDx] = useState<number | null>(null); // px offset while dragging
   const frameRef = useRef<HTMLDivElement>(null);
   const startX = useRef<number | null>(null);
   const count = SLIDES.length;
-
-  // autoplay: runs while the preview is on screen and the pointer is not over it
-  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [hovered, setHovered] = useState(false);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = frameRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const el = frameRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / W));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
 
   // Infinite loop: the track holds [copy of last, ...SLIDES, copy of first], so `pos` is index + 1.
   // Going past either end slides onward into a copy, then snaps to the real slide without animation.
@@ -167,14 +133,16 @@ export function AppPreviewSection({ index, onIndexChange }: Props) {
 
   const slide = SLIDES[index];
   const dragging = dx !== null;
-  const running = !reducedMotion && visible && !hovered && !dragging;
 
-  // restarts whenever the slide changes, so a manual move gets the full delay again
+  // geser otomatis terus-menerus; hanya jeda selama slide sedang di-drag.
+  // goRef selalu menunjuk ke `go` terbaru, jadi interval tidak memakai keadaan lama.
+  const goRef = useRef(go);
+  goRef.current = go;
   useEffect(() => {
-    if (!running) return;
-    const timer = window.setTimeout(() => go(1), AUTOPLAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [running, index]);
+    if (dragging) return;
+    const timer = window.setInterval(() => goRef.current(1), AUTOPLAY_MS);
+    return () => window.clearInterval(timer);
+  }, [dragging]);
 
   return (
     <section className="pv-section" id="aplikasi" aria-label="Sekilas tampilan aplikasi">
@@ -195,9 +163,6 @@ export function AppPreviewSection({ index, onIndexChange }: Props) {
           className="pv-frame"
           ref={frameRef}
           tabIndex={0}
-          onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
-          onPointerLeave={() => setHovered(false)}
-          style={{ height: H * scale + 40 }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerEnd}
@@ -209,32 +174,14 @@ export function AppPreviewSection({ index, onIndexChange }: Props) {
             <i />
             <span>xploria · {slide.label}</span>
           </div>
-          <div className="pv-viewport" style={{ height: H * scale }}>
+          <div className="pv-viewport">
             <div
               className={dragging || snapping ? 'pv-track dragging' : 'pv-track'}
               style={{ transform: `translate3d(calc(${-pos * 100}% + ${dx ?? 0}px), 0, 0)` }}
             >
               {track.map((s, i) => (
-                <div key={`${i}-${s.route}`} className="pv-slide" aria-hidden={i !== pos}>
-                  <div className="pv-screen ap-root" style={{ transform: `scale(${scale})` }}>
-                    <Sidebar route={s.route} open={false} />
-                    <div className="ap-main">
-                      <header className="ap-header">
-                        <div className="ap-search">
-                          <Search size={16} />
-                          <input placeholder="Cari menu, tiket, atau nama pengunjung..." readOnly />
-                        </div>
-                        <div className="ap-user">
-                          <span className="ap-avatar">MW</span>
-                          <div>
-                            <strong>Manajer Wisata 1</strong>
-                            <small>Manajer</small>
-                          </div>
-                        </div>
-                      </header>
-                      <main className="ap-content">{s.page}</main>
-                    </div>
-                  </div>
+                <div key={`${i}-${s.image}`} className="pv-slide" aria-hidden={i !== pos}>
+                  <img src={`/slide_gambar/${s.image}`} alt={`Tampilan menu ${s.label}`} width={1920} height={1080} draggable={false} />
                 </div>
               ))}
             </div>
@@ -246,14 +193,14 @@ export function AppPreviewSection({ index, onIndexChange }: Props) {
         </button>
       </div>
 
-      <div className="pv-caption" key={slide.route}>
+      <div className="pv-caption" key={slide.image}>
         <h3>{slide.title}</h3>
         <p>{slide.desc}</p>
       </div>
 
       <div className="pv-dots">
         {SLIDES.map((s, i) => (
-          <button key={s.route} className={i === index ? 'on' : ''} onClick={() => onIndexChange(i)} aria-label={`Tampilkan ${s.label}`} />
+          <button key={s.image} className={i === index ? 'on' : ''} onClick={() => onIndexChange(i)} aria-label={`Tampilkan ${s.label}`} />
         ))}
       </div>
     </section>

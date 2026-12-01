@@ -1,51 +1,28 @@
-import { useMemo, useState } from 'react';
-import { Send, Star } from 'lucide-react';
-
-type Entry = {
-  id: number;
-  name: string;
-  rating: number;
-  comment: string;
-  date: string;
-};
-
-const STORAGE_KEY = 'ploria-ratings';
-
-const SEED: Entry[] = [
-  { id: 1, name: 'Rendra P.', rating: 5, comment: 'Sistem tiketnya cepat sekali. Tidak perlu antre panjang di gerbang.', date: '28 Nov 2026' },
-  { id: 2, name: 'Citra D.', rating: 4, comment: 'Laporan keuangannya rapi dan mudah dibaca. Sangat membantu evaluasi bulanan.', date: '26 Nov 2026' },
-  { id: 3, name: 'Dimas A.', rating: 5, comment: 'Tim kasir jadi lebih terarah sejak memakai Ploria.', date: '25 Nov 2026' },
-];
-
-function loadEntries(): Entry[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Entry[];
-      if (Array.isArray(parsed)) return parsed;
-    }
-  } catch {
-    // penyimpanan tidak tersedia: pakai data contoh saja
-  }
-  return SEED;
-}
-
-function saveEntries(list: Entry[]) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  } catch {
-    // abaikan jika penyimpanan diblokir
-  }
-}
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Send, Star } from 'lucide-react';
+import { getApprovedRatings, onRatingsChange, submitRating, type Rating } from './ratingStore';
 
 export function RatingSection() {
-  const [entries, setEntries] = useState<Entry[]>(loadEntries);
+  const [entries, setEntries] = useState<Rating[]>([]);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [name, setName] = useState('');
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  // hanya rating yang sudah disetujui super admin yang tampil
+  useEffect(() => {
+    let alive = true;
+    const load = () => getApprovedRatings().then((list) => alive && setEntries(list));
+    load();
+    const stop = onRatingsChange(load);
+    return () => {
+      alive = false;
+      stop();
+    };
+  }, []);
 
   const average = useMemo(
     () => (entries.length ? entries.reduce((s, e) => s + e.rating, 0) / entries.length : 0),
@@ -56,7 +33,7 @@ export function RatingSection() {
     return { star, count, pct: entries.length ? (count / entries.length) * 100 : 0 };
   });
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (rating === 0) {
       setError('Pilih jumlah bintang terlebih dahulu.');
@@ -66,25 +43,20 @@ export function RatingSection() {
       setError('Tulis komentar minimal 5 karakter.');
       return;
     }
-    const entry: Entry = {
-      id: Date.now(),
-      name: name.trim() || 'Pengunjung',
-      rating,
-      comment: comment.trim(),
-      date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
-    };
-    const next = [entry, ...entries];
-    setEntries(next);
-    saveEntries(next);
-    setRating(0);
-    setName('');
-    setComment('');
-    setError('');
-    setSent(true);
-    window.setTimeout(() => setSent(false), 2500);
+    setSending(true);
+    try {
+      await submitRating({ name, rating, comment });
+      setRating(0);
+      setName('');
+      setComment('');
+      setError('');
+      setSent(true);
+    } catch {
+      setError('Gagal mengirim penilaian. Coba lagi.');
+    } finally {
+      setSending(false);
+    }
   };
-
-  const shown = entries.slice(0, 6);
 
   return (
     <section className="rt-section" id="penilaian" aria-label="Rating dan komentar">
@@ -150,30 +122,236 @@ export function RatingSection() {
           </div>
 
           {error && <p className="rt-error">{error}</p>}
-          {sent && <p className="rt-ok">Terima kasih! Penilaian Anda sudah terkirim.</p>}
 
-          <button className="rt-submit" type="submit">
-            <Send size={16} /> Kirim penilaian
+          <button className="rt-submit" type="submit" disabled={sending}>
+            <Send size={16} /> {sending ? 'Mengirim...' : 'Kirim penilaian'}
           </button>
         </form>
       </div>
 
-      <div className="rt-list">
-        {shown.map((e) => (
-          <article key={e.id} className="rt-card">
-            <div className="rt-card-top">
-              <span className="rt-avatar">{e.name.charAt(0).toUpperCase()}</span>
-              <div>
-                <strong>{e.name}</strong>
-                <small>{e.date}</small>
-              </div>
-              <StarRow value={e.rating} small />
-            </div>
-            <p>“{e.comment}”</p>
-          </article>
-        ))}
-      </div>
+      <RatingCarousel items={entries} />
+
+      {sent && <SentModal onClose={() => setSent(false)} />}
     </section>
+  );
+}
+
+function SentModal({ onClose }: { onClose: () => void }) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    buttonRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Tab') {
+        e.preventDefault();
+        if (e.key === 'Escape') closeRef.current();
+      }
+    };
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = overflow;
+      previous?.focus();
+    };
+  }, []);
+
+  return (
+    <div className="rt-modal-backdrop" onClick={onClose}>
+      <div
+        className="rt-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rt-modal-title"
+        aria-describedby="rt-modal-desc"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <span className="rt-modal-icon">
+          <CheckCircle2 size={34} />
+        </span>
+        <h3 id="rt-modal-title">Ulasan Anda sudah terkirim</h3>
+        <p id="rt-modal-desc">Terima kasih atas masukan Anda. Ulasan akan tampil setelah disetujui admin.</p>
+        <button ref={buttonRef} type="button" className="rt-modal-button" onClick={onClose}>
+          Tutup
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ---------- carousel: 3 kartu tampil, bergeser 1 kartu per langkah ----------
+
+const SLIDE_MS = 600; // samakan dengan transition .rt-track di app.css
+const AUTOPLAY_MS = 3000;
+
+function usePerView() {
+  const get = () => (window.innerWidth > 1000 ? 3 : window.innerWidth > 640 ? 2 : 1);
+  const [perView, setPerView] = useState(get);
+  useEffect(() => {
+    const onResize = () => setPerView(get());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return perView;
+}
+
+function RatingCarousel({ items }: { items: Rating[] }) {
+  const perView = usePerView();
+  const count = items.length;
+  const loop = count > perView;
+
+  // Loop tanpa ujung: track = [salinan perView kartu terakhir, ...items, salinan perView kartu pertama].
+  // `pos` = indeks kartu paling kiri yang terlihat di dalam track.
+  const [pos, setPos] = useState(perView);
+  const [snapping, setSnapping] = useState(false);
+  const [dx, setDx] = useState<number | null>(null);
+  const startX = useRef<number | null>(null);
+
+  const track = loop ? [...items.slice(-perView), ...items, ...items.slice(0, perView)] : items;
+  const offset = loop ? pos : 0;
+  const onCopy = loop && (pos < perView || pos >= count + perView);
+  const active = loop ? (((pos - perView) % count) + count) % count : 0;
+
+  // kembali ke awal saat jumlah kartu per layar atau datanya berubah
+  useEffect(() => {
+    setSnapping(true);
+    setPos(perView);
+  }, [perView, count]);
+
+  // setelah bergeser ke salinan, lompat diam-diam ke kartu aslinya
+  useEffect(() => {
+    if (!onCopy) return;
+    const timer = window.setTimeout(() => {
+      setSnapping(true);
+      setPos((p) => (p < perView ? p + count : p - count));
+    }, SLIDE_MS + 20);
+    return () => window.clearTimeout(timer);
+  }, [onCopy, perView, count]);
+
+  // nyalakan lagi animasi setelah lompatan tergambar
+  useEffect(() => {
+    if (!snapping) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setSnapping(false));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [snapping]);
+
+  const go = (delta: number) => {
+    if (!loop || onCopy) return;
+    setPos((p) => p + delta);
+  };
+
+  const dragging = dx !== null;
+  const running = loop && !dragging;
+
+  // geser otomatis terus-menerus; hanya jeda selama kartu sedang di-drag.
+  // goRef selalu menunjuk ke `go` terbaru, jadi interval tidak memakai keadaan lama.
+  const goRef = useRef(go);
+  goRef.current = go;
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => goRef.current(1), AUTOPLAY_MS);
+    return () => window.clearInterval(timer);
+  }, [running]);
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!loop) return;
+    startX.current = e.clientX;
+    setDx(0);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (startX.current === null) return;
+    setDx(e.clientX - startX.current);
+  };
+  const onPointerEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (startX.current === null) return;
+    const cardWidth = e.currentTarget.clientWidth / perView;
+    const delta = dx ?? 0;
+    startX.current = null;
+    setDx(null);
+    if (delta < -cardWidth * 0.2) go(1);
+    else if (delta > cardWidth * 0.2) go(-1);
+  };
+
+  if (count === 0) {
+    return <p className="rt-empty">Belum ada penilaian yang ditampilkan.</p>;
+  }
+
+  return (
+    <div
+      className="rt-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Penilaian pengunjung"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          go(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      }}
+    >
+      <div
+        className={loop ? 'rt-viewport draggable' : 'rt-viewport'}
+        tabIndex={loop ? 0 : undefined}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+      >
+        <div
+          className={dragging || snapping ? 'rt-track still' : 'rt-track'}
+          style={{ transform: `translate3d(calc(${(-offset * 100) / perView}% + ${dx ?? 0}px), 0, 0)` }}
+        >
+          {track.map((e, i) => (
+            <div
+              key={`${i}-${e.id}`}
+              className="rt-slide"
+              style={{ flexBasis: `${100 / perView}%` }}
+              aria-hidden={i < offset || i >= offset + perView}
+            >
+              <article className="rt-card">
+                <div className="rt-card-top">
+                  <span className="rt-avatar">{e.name.charAt(0).toUpperCase()}</span>
+                  <div>
+                    <strong>{e.name}</strong>
+                    <small>{e.date}</small>
+                  </div>
+                  <StarRow value={e.rating} small />
+                </div>
+                <p>“{e.comment}”</p>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {loop && (
+        <div className="rt-controls">
+          <button className="rt-arrow" onClick={() => go(-1)} aria-label="Penilaian sebelumnya">
+            <ChevronLeft size={18} />
+          </button>
+          <div className="rt-dots">
+            {items.map((e, i) => (
+              <button
+                key={e.id}
+                className={i === active ? 'on' : ''}
+                onClick={() => !onCopy && setPos(i + perView)}
+                aria-label={`Tampilkan penilaian ${i + 1}`}
+              />
+            ))}
+          </div>
+          <button className="rt-arrow" onClick={() => go(1)} aria-label="Penilaian berikutnya">
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -5,7 +5,8 @@
 
 :root { font-family: 'Plus Jakarta Sans', sans-serif; color: #004381; background: #ffffff; font-synthesis: none; --ink: #004381; --muted: #6f778c; --blue: #0079ea; --blue-dark: #004381; --pale: #e6f2ff; --line: #d6e9fb; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar { display: none; }
 body { margin: 0; min-width: 320px; background: #ffffff; }
 button, input { font: inherit; } button { border: 0; cursor: pointer; } a { color: inherit; text-decoration: none; }
 .marketing-site { overflow: hidden; }.marketing-header { height: 79px; max-width: none; margin: 0; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }.marketing-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -1px; }.marketing-brand > span:last-child > span { color: #0079ea; }.marketing-logo { width: 31px; height: 31px; display: grid; place-items: center; color: white; background: var(--blue); border-radius: 10px 10px 10px 3px; transform: rotate(-7deg); }.marketing-nav { display: flex; align-items: center; gap: 31px; margin-left: auto; }.marketing-nav button, .login-button { padding: 0; color: #657087; background: transparent; font-size: 14px; transition: color .2s; }.marketing-nav button:hover, .login-button:hover { color: var(--blue); }.marketing-actions { display: flex; align-items: center; gap: 22px; }.marketing-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; color: white; background: var(--blue); border-radius: 10px; box-shadow: 0 10px 21px rgba(0,121,234,.18); font-size: 14px; font-weight: 700; transition: .2s; }.marketing-button:hover { transform: translateY(-2px); background: var(--blue-dark); box-shadow: 0 14px 25px rgba(0,121,234,.25); }.marketing-button.small { padding: 11px 16px; font-size: 13px; }.marketing-button.light { color: var(--blue); background: white; box-shadow: none; }.marketing-menu { display: none; color: var(--ink); background: transparent; }.brand-logo { height: 42px; width: auto; display: block; }.mockup-logo { height: 14px; width: auto; display: block; }
@@ -164,3 +165,8 @@ button, input { font: inherit; } button { border: 0; cursor: pointer; } a { colo
 
 /* jarak footer setelah bagian penilaian */
 .join-section + .rt-section { margin-bottom: 40px; padding-top: 0; }
+
+/* hero: foto dasbor asli (public/slide_gambar/dashboard.png) */
+.hero-dashboard { height: auto; overflow: hidden; background: #fff; }
+.hero-dashboard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
+@media (max-width: 700px) { .hero-dashboard { height: auto; } }
