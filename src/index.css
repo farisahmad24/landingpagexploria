@@ -135,16 +135,18 @@ button, input { font: inherit; } button { border: 0; cursor: pointer; } a { colo
   .marketing-hero { max-width: 1280px; }
   .hero-dashboard { width: 56%; right: 32px; }
   .card-two { right: 32px; }
-  .process-section, .cta-section { width: min(1216px, calc(100% - 64px)); max-width: none; margin-left: auto; margin-right: auto; }
-  .features-section { width: 100%; max-width: none; margin: 0; padding: 110px max(32px, calc((100% - 1216px) / 2)); background: #eaf5ff; }
-  .roles-section { padding-left: max(32px, calc((100% - 1216px) / 2)); padding-right: max(32px, calc((100% - 1216px) / 2)); background: #ffffff; }
+  .features-section { width: min(1216px, calc(100% - 64px)); max-width: none; margin-left: auto; margin-right: auto; padding: 96px 0; background: #ffffff; }
+  .roles-section { padding-left: max(32px, calc((100% - 1216px) / 2)); padding-right: max(32px, calc((100% - 1216px) / 2)); background: #eaf5ff; }
+  .process-section { width: 100%; max-width: none; margin: 0; padding: 96px max(32px, calc((100% - 1216px) / 2)); background: #eaf5ff; }
+  .cta-section { width: min(1216px, calc(100% - 64px)); max-width: none; margin-left: auto; margin-right: auto; }
   .marketing-footer { width: 100%; max-width: none; margin: 0; padding: 64px max(32px, calc((100% - 1216px) / 2)) 48px; background: #eaf5ff; border-top: 1px solid #d6e9fb; }
   .strip-inner { padding-left: max(32px, calc((100% - 1216px) / 2)); padding-right: max(32px, calc((100% - 1216px) / 2)); }
   .marketing-site .rt-section { max-width: 1280px; }
 }
 @media (max-width: 1000px) {
-  .features-section { width: 100%; max-width: none; margin: 0; padding: 75px 20px; background: #eaf5ff; }
-  .roles-section { background: #ffffff; }
+  .features-section { width: 100%; max-width: none; margin: 0; padding: 75px 20px; background: #ffffff; }
+  .roles-section { background: #eaf5ff; }
+  .process-section { width: 100%; max-width: none; margin: 0; padding: 75px 20px; background: #eaf5ff; }
   .marketing-footer { width: 100%; max-width: none; margin: 0; padding: 48px 20px 32px; background: #eaf5ff; border-top: 1px solid #d6e9fb; }
 }
 
@@ -188,5 +190,96 @@ button, input { font: inherit; } button { border: 0; cursor: pointer; } a { colo
   .hero-buttons { margin-top: 24px; }
   .hero-proof { margin-top: 28px; }
   .hero-dashboard { width: 50%; max-width: 600px; top: 64px; right: 32px; }
-  .card-two { right: 44px; bottom: 14%; }
 }
+
+/* roles-section: ukuran kartu menu & detail tetap konsisten saat ganti role */
+.roles-section { align-items: center; }
+.role-window { min-height: 332px; display: flex; flex-direction: column; }
+.role-detail { min-height: 210px; }
+@media (max-width: 700px) {
+  .role-window { min-height: 320px; }
+  .role-detail { min-height: 0; }
+}
+
+/* footer: tata letak 4 kolom yang lebih rapi, ringkas, dan tidak terlalu lebar */
+@media (min-width: 1001px) {
+  .marketing-footer {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 44px max(32px, calc((100% - 1060px) / 2)) 28px;
+    grid-template-columns: 1.5fr 0.85fr 0.95fr 1.1fr;
+    gap: 28px 32px;
+    background: #eaf5ff;
+    border-top: 1px solid #d6e9fb;
+  }
+}
+@media (max-width: 1000px) {
+  .marketing-footer {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 36px 24px 24px;
+    gap: 24px;
+    background: #eaf5ff;
+    border-top: 1px solid #d6e9fb;
+  }
+}
+.footer-brand p { max-width: 260px; margin-top: 12px; font-size: 13px; line-height: 1.6; }
+.footer-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.footer-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(0, 121, 234, 0.08);
+  border: 1px solid rgba(0, 121, 234, 0.16);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+}
+.footer-badges span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.footer-col h4 { margin: 0 0 10px; color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
+.footer-links { gap: 8px; }
+.footer-contact-list { display: grid; gap: 8px; }
+.footer-contact-list div { display: flex; align-items: center; gap: 8px; color: var(--blue); }
+.footer-contact-list strong { margin: 0; color: var(--ink); font-size: 13px; }
+.footer-contact-list small { margin: 0; color: var(--muted); font-size: 12.5px; }
+.footer-cta { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 9px 15px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 700; box-shadow: 0 6px 14px rgba(0,121,234,.20); transition: background .2s, transform .15s; }
+.footer-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+.footer-bottom { padding-top: 16px; }
+
+/* peralihan warna antarbagian: tiap latar memudar ke warna bagian di atas / bawahnya */
+.roles-section { background: linear-gradient(180deg, #ffffff 0, #eaf5ff 160px, #eaf5ff calc(100% - 160px), #ffffff 100%); }
+.process-section { background: linear-gradient(180deg, #ffffff 0, #eaf5ff 160px, #eaf5ff calc(100% - 160px), #ffffff 100%); }
+
+/* footer: warna polos yang lembut, tanpa garis pembatas */
+.marketing-footer { background: #f4f9ff; border-top: 0; }
+.footer-bottom { border-top: 0; }
+
+/* hero: judul dua baris dan dasbor lebih besar, agar tengahnya tidak kosong */
+@media (min-width: 1001px) {
+  .hero-content { width: 42%; }
+  .hero-content h1 { font-size: clamp(36px, 3.6vw, 46px); letter-spacing: -1.8px; white-space: nowrap; }
+  .hero-content > p { max-width: 430px; }
+  .hero-dashboard { width: calc((100% - 64px) * .565); max-width: none; top: 72px; }
+}
+
+/* semua judul landing page sama tebal */
+.marketing-site :is(h1, h2),
+.marketing-site :is(h1, h2) em { font-weight: 800; }
+.marketing-site .feature-cards h3,
+.marketing-site .role-detail h3 { font-weight: 700; }
+/* spasi huruf dilonggarkan agar judul tebal tidak berdempetan */
+.marketing-site .hero-content h1,
+.marketing-site .hero-content h1 em { letter-spacing: -1.5px; }
+.marketing-site :is(.section-intro, .roles-content, .section-centered) h2,
+.marketing-site :is(.section-intro, .roles-content, .section-centered) h2 em { letter-spacing: -1.4px; }
+.marketing-site .tv-content h2 em { letter-spacing: inherit; }

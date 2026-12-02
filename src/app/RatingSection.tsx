@@ -61,7 +61,7 @@ export function RatingSection() {
   return (
     <section className="rt-section" id="penilaian" aria-label="Rating dan komentar">
       <div className="rt-head">
-        <span className="rt-eyebrow">PENILAIAN & KOMENTAR</span>
+        
         <h2>
           Bagaimana pengalaman <em>Anda?</em>
         </h2>
