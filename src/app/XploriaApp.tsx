@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Bell,
+  CalendarDays,
   ChevronDown,
   ChevronUp,
   FileBarChart,
@@ -61,6 +62,7 @@ const NAV: NavItem[] = [
       { label: 'Validasi Tiket', icon: QrCode },
       { label: 'Riwayat Penjualan', icon: History },
       { label: 'Rekap & Close Order', icon: Receipt },
+      { label: 'Kalender Jadwal Mendatang', icon: CalendarDays },
     ],
   },
   {
@@ -150,7 +152,7 @@ export function Sidebar({ route, open }: { route: AppRoute; open: boolean }) {
   return (
     <aside className={open ? 'ap-side open' : 'ap-side'}>
       <a className="ap-brand" href="#beranda">
-        <img src="/logo.svg" alt="Ploria" />
+        <img src="/logo.svg" alt="Xploria" />
         <small>Pemesanan Tiket Wisata</small>
       </a>
 

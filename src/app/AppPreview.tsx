@@ -151,7 +151,7 @@ export function AppPreviewSection({ index, onIndexChange }: Props) {
         <h2>
           Lihat tampilan <em>setiap menu.</em>
         </h2>
-        <p>Geser untuk melihat gambaran aplikasi Ploria dari masing-masing bagian.</p>
+        <p>Geser untuk melihat gambaran aplikasi Xploria dari masing-masing bagian.</p>
       </div>
 
       <div className="pv-stage" onKeyDown={onKeyDown}>

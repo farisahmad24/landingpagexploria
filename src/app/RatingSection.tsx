@@ -65,7 +65,7 @@ export function RatingSection() {
         <h2>
           Bagaimana pengalaman <em>Anda?</em>
         </h2>
-        <p>Beri bintang dan tulis komentar tentang Ploria. Masukan Anda membantu kami terus berkembang.</p>
+        <p>Beri bintang dan tulis komentar tentang Xploria. Masukan Anda membantu kami terus berkembang.</p>
       </div>
 
       <div className="rt-grid">

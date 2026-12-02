@@ -49,7 +49,7 @@ export const reviews: Review[] = [
     reply: {
       by: 'Manajer Wisata 1',
       role: 'Manager Operasional',
-      text: 'Terima kasih banyak atas kunjungannya Mas Rendra! Senang mendengar liburan keluarga Anda menyenangkan di Ploria.',
+      text: 'Terima kasih banyak atas kunjungannya Mas Rendra! Senang mendengar liburan keluarga Anda menyenangkan di Xploria.',
       date: '28 Nov 2026',
     },
   },
@@ -85,12 +85,12 @@ export const reviews: Review[] = [
 ];
 
 export const staffMembers: StaffMember[] = [
-  { id: 'st-01', name: 'Manajer Wisata 1', initials: 'MA', role: 'Manager Operasional', email: 'wisata1@ploria.id', phone: '0812-3456-7890', joined: '15 Jan 2024', status: 'Aktif' },
-  { id: 'st-02', name: 'Admin Wisata 1', initials: 'AD', role: 'Admin Manajer', email: 'admin.wisata1@ploria.id', phone: '0813-9876-5432', joined: '01 Mar 2024', status: 'Aktif' },
-  { id: 'st-03', name: 'Kasir Wisata 1', initials: 'KA', role: 'Petugas Kasir Tiket', email: 'kasir.wisata1@ploria.id', phone: '0856-1122-3344', joined: '10 Mei 2024', status: 'Aktif' },
-  { id: 'st-04', name: 'Kasir 2 Wisata 1', initials: 'KA', role: 'Petugas Kasir Tiket', email: 'kasir2.wisata1@ploria.id', phone: '0878-5566-7788', joined: '01 Jun 2024', status: 'Aktif' },
-  { id: 'st-05', name: 'Petugas Gerbang 1', initials: 'PG', role: 'Petugas Gerbang', email: 'gerbang1@ploria.id', phone: '0819-2233-4455', joined: '12 Jul 2024', status: 'Aktif' },
-  { id: 'st-06', name: 'Petugas Gerbang 2', initials: 'PG', role: 'Petugas Gerbang', email: 'gerbang2@ploria.id', phone: '0821-6677-8899', joined: '03 Agu 2024', status: 'Nonaktif' },
+  { id: 'st-01', name: 'Manajer Wisata 1', initials: 'MA', role: 'Manager Operasional', email: 'wisata1@xploria.com', phone: '0812-3456-7890', joined: '15 Jan 2024', status: 'Aktif' },
+  { id: 'st-02', name: 'Admin Wisata 1', initials: 'AD', role: 'Admin Manajer', email: 'admin.wisata1@xploria.com', phone: '0813-9876-5432', joined: '01 Mar 2024', status: 'Aktif' },
+  { id: 'st-03', name: 'Kasir Wisata 1', initials: 'KA', role: 'Petugas Kasir Tiket', email: 'kasir.wisata1@xploria.com', phone: '0856-1122-3344', joined: '10 Mei 2024', status: 'Aktif' },
+  { id: 'st-04', name: 'Kasir 2 Wisata 1', initials: 'KA', role: 'Petugas Kasir Tiket', email: 'kasir2.wisata1@xploria.com', phone: '0878-5566-7788', joined: '01 Jun 2024', status: 'Aktif' },
+  { id: 'st-05', name: 'Petugas Gerbang 1', initials: 'PG', role: 'Petugas Gerbang', email: 'gerbang1@xploria.com', phone: '0819-2233-4455', joined: '12 Jul 2024', status: 'Aktif' },
+  { id: 'st-06', name: 'Petugas Gerbang 2', initials: 'PG', role: 'Petugas Gerbang', email: 'gerbang2@xploria.com', phone: '0821-6677-8899', joined: '03 Agu 2024', status: 'Nonaktif' },
 ];
 
 export const ticketTypes: TicketType[] = [

@@ -190,7 +190,7 @@ const facilities = ['Toilet', 'Musala', 'Area parkir', 'Gazebo', 'Warung makan',
 
 export function ProfilePage() {
   const [saved, setSaved] = useState('');
-  const [name, setName] = useState('Pantai Ploria Indah');
+  const [name, setName] = useState('Pantai Xploria Indah');
   const [category, setCategory] = useState('Pantai & Bahari');
   const [address, setAddress] = useState('Jl. Bahari Nusantara No. 88, Karang Indah, Kalianda, Kabupaten Lampung Selatan, Lampung');
   const [desc, setDesc] = useState('Pantai dengan pemandangan sunset, dermaga kayu, dan area keluarga yang tertata rapi.');

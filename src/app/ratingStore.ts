@@ -27,7 +27,7 @@ const CHANGE_EVENT = 'ploria-ratings-change';
 const SEED: Rating[] = [
   { id: 1, name: 'Rendra P.', rating: 5, comment: 'Sistem tiketnya cepat sekali. Tidak perlu antre panjang di gerbang.', date: '28 Nov 2026', status: 'approved' },
   { id: 2, name: 'Citra D.', rating: 4, comment: 'Laporan keuangannya rapi dan mudah dibaca. Sangat membantu evaluasi bulanan.', date: '26 Nov 2026', status: 'approved' },
-  { id: 3, name: 'Dimas A.', rating: 5, comment: 'Tim kasir jadi lebih terarah sejak memakai Ploria.', date: '25 Nov 2026', status: 'approved' },
+  { id: 3, name: 'Dimas A.', rating: 5, comment: 'Tim kasir jadi lebih terarah sejak memakai Xploria.', date: '25 Nov 2026', status: 'approved' },
   { id: 4, name: 'Sari W.', rating: 5, comment: 'Profil wisata kami jadi lebih lengkap, pengunjung mudah menemukan fasilitas.', date: '22 Nov 2026', status: 'approved' },
   { id: 5, name: 'Bagus H.', rating: 4, comment: 'Pengaturan akun staf simpel, hak akses tiap petugas jelas.', date: '20 Nov 2026', status: 'approved' },
   { id: 6, name: 'Lina M.', rating: 5, comment: 'Rekap pengeluaran harian sekarang tidak perlu dicatat manual lagi.', date: '18 Nov 2026', status: 'approved' },
