@@ -28,13 +28,20 @@ export function DownloadPage() {
         <div>
           <h1>Unduh Xploria di HP kamu</h1>
           <p className="dl-lead">
-            Aplikasi Xploria masih dalam tahap demo. Unduh langsung lewat QR code, tanpa perlu Play Store atau App Store.
+            Aplikasi Xploria masih dalam tahap demo. Unduh langsung <span className="only-desktop">lewat QR code</span><span className="only-phone">dari halaman ini</span>, tanpa perlu Play Store atau App Store.
           </p>
           <ol className="dl-steps">
             {STEPS.map(([title, desc], i) => (
               <li key={title}>
                 <span aria-hidden="true">{i + 1}</span>
-                <div><strong>{title}</strong><p>{desc}</p></div>
+                {i === 0 ? (
+                  <div>
+                    <strong><span className="only-desktop">{title}</span><span className="only-phone">Ketuk Unduh APK</span></strong>
+                    <p><span className="only-desktop">{desc}</span><span className="only-phone">Tombolnya ada di bawah langkah ini. Bisa juga memindai QR code dari HP lain.</span></p>
+                  </div>
+                ) : (
+                  <div><strong>{title}</strong><p>{desc}</p></div>
+                )}
               </li>
             ))}
           </ol>

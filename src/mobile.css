@@ -1,0 +1,81 @@
+/* Tampilan tablet dan HP. Dimuat paling akhir (lihat main.tsx) agar menimpa aturan lain. */
+.only-phone, .marketing-nav .nav-cta { display: none; }
+
+@media (max-width: 1000px) {
+  /* menu */
+  .marketing-menu { width: 44px; height: 44px; margin-right: -11px; }
+  .marketing-nav { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .marketing-nav button { flex: none; min-height: 44px; }
+  .marketing-nav .nav-cta { display: flex; flex: none; margin: 8px 4px 4px; }
+
+  /* hero: teks di atas, gambar dasbor utuh di bawahnya */
+  .marketing-site .marketing-hero { display: block; min-height: 0; margin: 0; padding: 48px 32px 56px; }
+  .marketing-site .hero-content { width: 100%; max-width: 560px; }
+  .marketing-site .hero-dashboard { position: static; width: 100%; max-width: none; margin-top: 40px; transform: none; }
+
+  .marketing-site .features-section { display: block; padding: 56px 32px; }
+  .marketing-site .feature-cards { margin-top: 32px; }
+  .marketing-site .roles-section { padding: 72px 32px; }
+  .marketing-site .process-section { padding: 72px 32px; }
+  .marketing-site .join-section.tv-section { padding: 56px 32px; }
+  .marketing-site :is(h1, h2) { text-wrap: balance; }
+}
+
+@media (max-width: 700px) {
+  .only-phone { display: inline; }
+  .only-desktop { display: none; }
+
+  /* hero */
+  .marketing-site .marketing-hero { padding: 36px 20px 40px; }
+  .marketing-site .hero-content h1 { font-size: clamp(34px, 11vw, 46px); line-height: 1.08; }
+  .marketing-site .hero-buttons { flex-wrap: wrap; gap: 8px; }
+  .marketing-site .hero-buttons .outline-button { flex: 1 1 auto; justify-content: center; min-height: 46px; padding: 0 12px; border: 1px solid #d6e9fb; border-radius: 12px; background: #fff; font-size: 13px; white-space: nowrap; }
+  .marketing-site .hero-dashboard { margin-top: 32px; border-radius: 12px; box-shadow: 0 14px 30px rgba(0,67,129,.14); }
+
+  /* jarak antarbagian dan ukuran judul */
+  .marketing-site .features-section { padding: 40px 20px; }
+  .marketing-site .roles-section { padding: 64px 20px; }
+  .marketing-site .process-section { padding: 64px 20px; }
+  .marketing-site .pv-section { padding: 40px 20px; }
+  .marketing-site .join-section.tv-section { margin-bottom: 0; padding: 40px 20px; }
+  .marketing-site .rt-section { padding: 40px 20px 32px; }
+  .marketing-site :is(.section-intro, .roles-content, .section-centered, .pv-head, .tv-content, .rt-head) h2 { font-size: clamp(27px, 8.4vw, 34px); line-height: 1.16; }
+  .marketing-site :is(.pv-head, .rt-head) p { font-size: 15px; }
+
+  /* fitur dan peran */
+  .marketing-site .feature-cards { gap: 12px; }
+  .marketing-site .feature-cards a { min-height: 44px; margin-bottom: -12px; align-items: center; }
+  .marketing-site .roles-visual { min-height: 0; padding: 12px 0; }
+  .marketing-site .role-tab { min-height: 44px; }
+  .marketing-site .role-detail li > span { flex: none; }
+
+  /* cara kerja: panah lurus di tengah */
+  .marketing-site .process-line { display: grid; place-items: center; width: auto; height: 24px; background: none; transform: none; }
+  .marketing-site .process-line::after { content: '↓'; position: static; }
+  .marketing-site .process-card { margin: 14px 0; }
+  .marketing-site .process-card p { max-width: 280px; }
+
+  /* titik geser: area sentuh lebih besar dari titiknya */
+  .marketing-site :is(.pv-dots, .rt-dots) button { position: relative; }
+  .marketing-site :is(.pv-dots, .rt-dots) button::after { content: ''; position: absolute; inset: -16px -4px; }
+
+  /* penilaian: 16px mencegah iPhone memperbesar halaman saat mengetik */
+  .marketing-site .rt-field :is(input, textarea) { font-size: 16px; }
+  .marketing-site .rt-pick span { width: 100%; margin-left: 4px; }
+  .marketing-site .rt-submit { align-self: stretch; min-height: 48px; }
+  .marketing-site .rt-arrow { width: 44px; height: 44px; }
+
+  /* footer */
+  .marketing-site .marketing-footer { padding: 36px 20px 28px; gap: 28px 16px; }
+  .marketing-site .footer-brand { grid-column: 1 / -1; }
+  .marketing-site .footer-brand p { max-width: none; }
+  .marketing-site .footer-links { gap: 0; }
+  .marketing-site .footer-links a { padding: 8px 0; }
+  .marketing-site .footer-cta { min-height: 44px; padding: 0 18px; }
+
+  /* halaman unduh */
+  .dl-header .outline-button { min-height: 44px; }
+  .dl-steps li { gap: 14px; padding: 16px; }
+  .dl-main .marketing-button { width: 100%; min-height: 50px; }
+  .dl-help a { display: inline-block; padding: 8px 0; }
+}

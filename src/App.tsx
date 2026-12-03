@@ -149,9 +149,9 @@ function MarketingPage() {
     <div className="marketing-site">
       <header className="marketing-header">
         <a className="marketing-brand" href="#beranda"><img className="brand-logo" src="/logo.svg" alt="Xploria" /></a>
-        <nav className={menuOpen ? 'marketing-nav open' : 'marketing-nav'}>{navItems.map(([id, label]) => <button key={id} className={activeSection === id ? 'active' : ''} onClick={() => goTo(id)}>{label}</button>)}</nav>
+        <nav className={menuOpen ? 'marketing-nav open' : 'marketing-nav'}>{navItems.map(([id, label]) => <button key={id} className={activeSection === id ? 'active' : ''} onClick={() => goTo(id)}>{label}</button>)}<a className="marketing-button nav-cta" href={REGISTER_URL} target="_blank" rel="noopener noreferrer">Daftarkan wisata <ArrowRight size={15} /></a></nav>
         <div className="marketing-actions"><a className="marketing-button small" href="https://xploria-fe.vercel.app/" target="_blank" rel="noopener noreferrer">Daftarkan wisata <ArrowRight size={15} /></a></div>
-        <button className="marketing-menu" onClick={() => setMenuOpen((open) => !open)} aria-label="Buka menu">{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+        <button className="marketing-menu" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'} aria-expanded={menuOpen}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
       </header>
 
       <main>

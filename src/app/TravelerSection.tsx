@@ -179,7 +179,7 @@ export function TravelerSection({ registerUrl }: { registerUrl: string }) {
               Unduh aplikasi
             </a>
             <div className="tv-download-text">
-              <p>Pindai QR “Unduh aplikasi” untuk memasangnya di HP Android. <a href={DOWNLOAD_HASH}>Lihat cara pasang</a></p>
+              <p><span className="only-desktop">Pindai QR “Unduh aplikasi”</span><span className="only-phone">Ketuk “Unduh APK”</span> untuk memasangnya di HP Android. <a href={DOWNLOAD_HASH}>Lihat cara pasang</a></p>
               <a className="join-button" href={APK_URL}><Download size={16} /> Unduh APK</a>
             </div>
           </div>
