@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, Send, Star } from 'lucide-react';
-import { getApprovedRatings, onRatingsChange, submitRating, type Rating } from './ratingStore';
+import { getApprovedRatings, submitRating, type Rating, type RatingSummary } from './ratingStore';
 
 export function RatingSection() {
   const [entries, setEntries] = useState<Rating[]>([]);
+  const [summary, setSummary] = useState<RatingSummary | null>(null);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [name, setName] = useState('');
@@ -15,23 +16,30 @@ export function RatingSection() {
   // hanya rating yang sudah disetujui super admin yang tampil
   useEffect(() => {
     let alive = true;
-    const load = () => getApprovedRatings().then((list) => alive && setEntries(list));
-    load();
-    const stop = onRatingsChange(load);
+    getApprovedRatings()
+      .then((res) => {
+        if (!alive) return;
+        setEntries(res.items);
+        setSummary(res.summary);
+      })
+      .catch(() => {
+        /* penilaian gagal dimuat: bagian ringkasan tampil kosong */
+      });
     return () => {
       alive = false;
-      stop();
     };
   }, []);
 
-  const average = useMemo(
-    () => (entries.length ? entries.reduce((s, e) => s + e.rating, 0) / entries.length : 0),
-    [entries],
+  const total = summary?.count ?? 0;
+  const average = summary?.average ?? 0;
+  const breakdown = useMemo(
+    () =>
+      ([5, 4, 3, 2, 1] as const).map((star) => {
+        const count = summary?.breakdown[String(star) as '1'] ?? 0;
+        return { star, count, pct: total ? (count / total) * 100 : 0 };
+      }),
+    [summary, total],
   );
-  const breakdown = [5, 4, 3, 2, 1].map((star) => {
-    const count = entries.filter((e) => e.rating === star).length;
-    return { star, count, pct: entries.length ? (count / entries.length) * 100 : 0 };
-  });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,8 +59,8 @@ export function RatingSection() {
       setComment('');
       setError('');
       setSent(true);
-    } catch {
-      setError('Gagal mengirim penilaian. Coba lagi.');
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : 'Gagal mengirim penilaian. Coba lagi.');
     } finally {
       setSending(false);
     }
@@ -75,7 +83,7 @@ export function RatingSection() {
             <span>dari 5</span>
           </div>
           <StarRow value={Math.round(average)} />
-          <small>{entries.length} penilaian</small>
+          <small>{total} penilaian</small>
           <div className="rt-bars">
             {breakdown.map((b) => (
               <div key={b.star} className="rt-bar">
