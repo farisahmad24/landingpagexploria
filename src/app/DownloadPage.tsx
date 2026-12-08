@@ -46,7 +46,7 @@ export function DownloadPage() {
             ))}
           </ol>
           <a className="marketing-button" href={APK_URL}><Download size={16} /> Unduh APK</a>
-          <p className="dl-help">Ada kendala saat mengunduh? <a href="mailto:halo@xploria.id">Hubungi kami</a></p>
+          <p className="dl-help">Ada kendala saat mengunduh? <a href="mailto:xploriauyuyuy@gmail.com">Hubungi kami</a></p>
         </div>
 
         <div className="join-phone">

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://xploria.web.id/api/:path*" }
+  ]
+}

@@ -249,6 +249,7 @@ button, input { font: inherit; } button { border: 0; cursor: pointer; } a { colo
 .footer-col h4 { margin: 0 0 10px; color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
 .footer-links { gap: 8px; }
 .footer-contact-list { display: grid; gap: 8px; }
+.footer-contact-list svg { flex: none; } /* ikon tidak menyusut saat teks dua baris */
 .footer-contact-list div { display: flex; align-items: center; gap: 8px; color: var(--blue); }
 .footer-contact-list strong { margin: 0; color: var(--ink); font-size: 13px; }
 .footer-contact-list small { margin: 0; color: var(--muted); font-size: 12.5px; }

@@ -10,7 +10,6 @@ import {
   BarChart3,
   CalendarDays,
   Check,
-  Clock,
   FileBarChart,
   FileSearch,
   History,
@@ -26,6 +25,7 @@ import {
   Ticket,
   Users,
   X,
+  Youtube,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -211,10 +211,11 @@ function MarketingPage() {
         <div className="footer-col footer-contact">
           <h4>HUBUNGI KAMI</h4>
           <div className="footer-contact-list">
-            <div><Mail size={15} /><strong>halo@xploria.id</strong></div>
-            <a href="https://www.instagram.com/cerita_xploria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Xploria, @cerita_xploria"><Instagram size={15} /><strong>@cerita_xploria</strong></a>
-            <div><Clock size={15} /><small>Senin–Jumat, 09.00–17.00 WIB</small></div>
-            <div><MapPin size={15} /><small>Indonesia • Tourism Network</small></div>
+            <a href="mailto:xploriauyuyuy@gmail.com"><Mail size={18} /><strong>xploriauyuyuy@gmail.com</strong></a>
+            <a href="https://www.instagram.com/cerita_xploria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Xploria, @cerita_xploria"><Instagram size={18} /><strong>@cerita_xploria</strong></a>
+            <a href="https://www.youtube.com/@XploriaUyuyuy" target="_blank" rel="noopener noreferrer" aria-label="YouTube Xploria, Cerita_Xploria"><Youtube size={18} /><strong>Cerita_Xploria</strong></a>
+           
+            <div><MapPin size={18} /><small>POLINELA • Teknologi Rekayasa Perangkat Lunak</small></div>
           </div>
           <a className="footer-cta" href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
             Daftarkan wisata <ArrowRight size={14} />
