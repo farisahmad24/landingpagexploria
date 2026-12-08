@@ -16,6 +16,7 @@ import {
   History,
   Info,
   LayoutDashboard,
+  Instagram,
   Mail,
   MapPin,
   Menu,
@@ -211,6 +212,7 @@ function MarketingPage() {
           <h4>HUBUNGI KAMI</h4>
           <div className="footer-contact-list">
             <div><Mail size={15} /><strong>halo@xploria.id</strong></div>
+            <a href="https://www.instagram.com/cerita_xploria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Xploria, @cerita_xploria"><Instagram size={15} /><strong>@cerita_xploria</strong></a>
             <div><Clock size={15} /><small>Senin–Jumat, 09.00–17.00 WIB</small></div>
             <div><MapPin size={15} /><small>Indonesia • Tourism Network</small></div>
           </div>
